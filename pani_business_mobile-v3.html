@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>پانی بزنس منیجر - 19L</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    header .sub { font-size: 11px; opacity: 0.9; }
+    .container { padding: 12px; max-width: 600px; margin: 0 auto; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+      border: 1px solid var(--border);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .stat-box .val { font-size: 20px; font-weight: 700; color: var(--primary-dark); }
+    .stat-box .lbl { font-size: 11px; color: var(--muted); }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 10px; font-size: 12px; width: auto; border-radius: 8px; }
+
+    /* Enhanced Gemini-Style Live Wave Mic Styles */
+    .mic-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 10px 0 6px;
+    }
+    .mic-btn {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: 6px solid #bae6fd;
+      font-size: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(2,132,199,0.35);
+      transition: all 0.2s ease;
+    }
+    .mic-btn.listening {
+      background: var(--danger);
+      border-color: #fecaca;
+      box-shadow: 0 0 0 10px rgba(220,38,38,0.16);
+    }
+    .mic-btn.paused {
+      background: var(--warning);
+      border-color: #fde68a;
+      box-shadow: 0 4px 14px rgba(217,119,6,0.3);
+    }
+    .wave-container {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 44px;
+      margin-top: 10px;
+      padding: 6px 16px;
+      border-radius: 24px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      direction: ltr;
+    }
+    .wave-container.active {
+      display: inline-flex;
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .wave-bar {
+      width: 5px;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--primary);
+      transition: height 0.08s ease;
+    }
+    .wave-container.active .wave-bar {
+      background: linear-gradient(180deg, #ef4444, #0284c7);
+    }
+    .mic-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+    }
+    .mic-badge.listening {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+    .mic-badge.paused {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .file-warning {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 11px;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      text-align: right;
+    }
+    .transcript-box {
+      width: 100%;
+      margin-top: 10px;
+      text-align: right;
+    }
+    .transcript-box textarea {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      min-height: 70px;
+      resize: none;
+      margin-bottom: 8px;
+    }
+    .voice-controls {
+      display: none;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .voice-controls.show {
+      display: grid;
+    }
+
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; justify-content: center; }
+    .chip {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      border: 1px solid #bae6fd;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .list-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .b-cash { background: #dcfce7; color: #166534; }
+    .b-khata { background: #fef3c7; color: #92400e; }
+    .b-shop { background: #e0e7ff; color: #3730a3; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-btn .ico { font-size: 19px; }
+    .nav-btn.active { color: var(--primary); font-weight: 700; }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      z-index: 50;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 6px; text-align: center; }
+    th { background: #f1f5f9; }
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      z-index: 100;
+      display: none;
+    }
+    @media print {
+      header, .bottom-nav, .no-print { display: none !important; }
+      .modal-bg { position: static; background: none; display: block !important; }
+      .modal { max-height: none; border-radius: 0; box-shadow: none; padding: 0; }
+      body { padding: 0; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="no-print">
+  <div>
+    <h1 id="shopTitle">پانی ڈلیوری منیجر</h1>
+    <div class="sub">19 لیٹر بوتل سیل، کھاتہ اور PDF لیجر</div>
+  </div>
+  <div style="text-align:left; font-size:11px;">
+    ریٹ: <strong id="headerRate">200</strong> روپے
+  </div>
+</header>
+
+<div id="toast" class="toast"></div>
+
+<div class="container no-print">
+
+  <!-- TAB 1: HOME / VOICE -->
+  <section id="tab-home" class="tab-view active">
+    <div class="card">
+      <div class="grid-2">
+        <div class="stat-box">
+          <div class="val" id="statTodayBottles">0</div>
+          <div class="lbl">آج کی ڈلیوری (بوتلیں)</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="statTodayCash">0</div>
+          <div class="lbl">آج کی کیش وصولی (روپے)</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="statTotalDue">0</div>
+          <div class="lbl">کل بقایا رقم (روپے)</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="statTotalHeld">0</div>
+          <div class="lbl">مارکیٹ میں کل بوتلیں</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <div style="font-weight:700; font-size:15px;">بول کر انٹری کریں (اردو وائس)</div>
+      <div style="font-size:11px; color:var(--muted);">مائیک دبائیں اور بولیں، آپ کو اپنی آواز کی لائیو ویوز نظر آئیں گی</div>
+
+      <div class="mic-wrapper">
+        <button id="micBtn" class="mic-btn" onclick="handleMicClick()">🎤</button>
+        <div id="waveBox" class="wave-container">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+        <div id="micBadge" class="mic-badge">مائیک تیار ہے (دبائیں)</div>
+      </div>
+
+      <div id="fileWarning" class="file-warning">
+        ⚠️ <strong>اہم نوٹ:</strong> آپ یہ فائل براہِ راست موبائل اسٹوریج (<code>file://</code>) سے چلا رہے ہیں۔ کچھ موبائل براؤزرز سیکیورٹی کی وجہ سے لائیو مائیک روک دیتے ہیں۔ اگر بولنے پر تحریر نہ آئے تو آپ کی بورڈ کا <strong>مائیک (🎤)</strong> استعمال کر کے نیچے والے باکس میں بول سکتے ہیں، یا اسے <strong>HTTPS</strong> لنک پر چلائیں۔
+      </div>
+
+      <div class="transcript-box">
+        <label style="font-size:11px; color:var(--muted);">سنی گئی تحریر (یہاں کی بورڈ کے مائیک سے بھی بول سکتے ہیں):</label>
+        <textarea id="voiceTranscript" placeholder="جب آپ بولیں گے تو یہاں تحریر نظر آئے گی... مثال: 5 بوتلیں L238 میں دی ہیں 3 خالی واپس"></textarea>
+
+        <div id="voiceControls" class="voice-controls">
+          <button id="pauseBtn" class="btn btn-warning btn-sm" style="width:100%;" onclick="togglePauseVoice()">⏸ پاز</button>
+          <button class="btn btn-success btn-sm" style="width:100%;" onclick="confirmVoiceEntry()">✅ اوکے / انٹری کریں</button>
+          <button class="btn btn-outline btn-sm" style="width:100%;" onclick="clearVoice()">🗑 صاف کریں</button>
+        </div>
+
+        <button id="quickConfirmBtn" class="btn btn-success" style="display:none;" onclick="confirmVoiceEntry()">✅ اوکے / انٹری محفوظ کریں</button>
+      </div>
+
+      <div id="voiceResult" style="margin-top:8px;"></div>
+
+      <div style="font-size:11px; color:var(--muted); margin-top:10px; text-align:right;">ٹیسٹ کے لیے فوری مثال دبائیں:</div>
+      <div class="chip-row">
+        <div class="chip" onclick="loadExampleVoice('5 بوتلیں L238 میں دی ہیں 3 خالی واپس کھاتہ')">5 بوتلیں L238 (کھاتہ)</div>
+        <div class="chip" onclick="loadExampleVoice('2 بوتلیں M12 کیش')">2 بوتلیں M12 (کیش)</div>
+        <div class="chip" onclick="loadExampleVoice('1 بوتل علی بھائی شاپ کیش')">1 بوتل علی بھائی (شاپ)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700; font-size:14px; margin-bottom:6px;">حالیہ انٹریاں</div>
+      <div id="recentList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MANUAL ENTRY -->
+  <section id="tab-entry" class="tab-view">
+    <div class="card">
+      <div style="font-weight:700; font-size:15px; margin-bottom:10px;">نئی سیل / انٹری درج کریں</div>
+      <label>کسٹمر منتخب کریں</label>
+      <select id="entryCustomer"></select>
+
+      <div class="grid-2">
+        <div>
+          <label>دی گئی بوتلیں (19L)</label>
+          <input type="number" id="entryDel" value="1" min="0" />
+        </div>
+        <div>
+          <label>خالی بوتلیں واپس</label>
+          <input type="number" id="entryRet" value="0" min="0" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>قسم (کیش / کھاتہ)</label>
+          <select id="entryType" onchange="updateEntryAmount()">
+            <option value="credit">کھاتہ (کریڈٹ)</option>
+            <option value="cash">کیش وصول</option>
+          </select>
+        </div>
+        <div>
+          <label>وصول رقم (روپے)</label>
+          <input type="number" id="entryPaid" value="0" min="0" />
+        </div>
+      </div>
+
+      <label>تاریخ</label>
+      <input type="date" id="entryDate" />
+
+      <label>نوٹ (اختیاری)</label>
+      <input type="text" id="entryNote" placeholder="مثلاً: ڈلیوری بوائے نے دی / شاپ سے لے گئے" />
+
+      <button class="btn btn-primary" onclick="saveManualEntry()">💾 انٹری محفوظ کریں</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: CUSTOMERS -->
+  <section id="tab-customers" class="tab-view">
+    <div class="card">
+      <button class="btn btn-success" onclick="openAddCustomer()">➕ نیا کسٹمر شامل کریں</button>
+    </div>
+    <div class="card">
+      <input type="text" id="custSearch" placeholder="🔍 نام یا گھر نمبر تلاش کریں (مثلاً L-238)" oninput="renderCustomers()" />
+      <div id="customerList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SETTINGS -->
+  <section id="tab-settings" class="tab-view">
+    <div class="card">
+      <div style="font-weight:700; font-size:15px; margin-bottom:10px;">شاپ سیٹنگز</div>
+      <label>شاپ / کمپنی کا نام</label>
+      <input type="text" id="setShopName" />
+      <label>فی بوتل ریٹ (روپے)</label>
+      <input type="number" id="setRate" />
+      <label>فون / واٹس ایپ نمبر</label>
+      <input type="text" id="setPhone" />
+      <button class="btn btn-primary" onclick="saveSettings()">سیٹنگز محفوظ کریں</button>
+    </div>
+    <div class="card">
+      <div style="font-weight:700; font-size:14px; margin-bottom:8px;">ڈیٹا بیک اپ</div>
+      <button class="btn btn-outline" onclick="exportBackup()" style="margin-bottom:8px;">⬇️ ڈیٹا فائل ڈاؤنلوڈ کریں (Backup)</button>
+      <button class="btn btn-danger" onclick="resetDemoData()">🔄 ڈیفالٹ ڈیمو ڈیٹا ری سیٹ کریں</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav no-print">
+  <button class="nav-btn active" onclick="switchTab('home', this)"><span class="ico">🎤</span>ہوم / وائس</button>
+  <button class="nav-btn" onclick="switchTab('entry', this)"><span class="ico">➕</span>مینول انٹری</button>
+  <button class="nav-btn" onclick="switchTab('customers', this)"><span class="ico">👥</span>کسٹمرز / PDF</button>
+  <button class="nav-btn" onclick="switchTab('settings', this)"><span class="ico">⚙️</span>سیٹنگز</button>
+</nav>
+
+<!-- ADD CUSTOMER MODAL -->
+<div id="addCustModal" class="modal-bg no-print">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong>نیا کسٹمر شامل کریں</strong>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('addCustModal')">بند کریں</button>
+    </div>
+    <label>نام</label>
+    <input type="text" id="ncName" placeholder="مثلاً طارق صاحب" />
+    <label>گھر / شاپ نمبر</label>
+    <input type="text" id="ncHouse" placeholder="مثلاً L-238 یا Shop" />
+    <label>فون نمبر</label>
+    <input type="text" id="ncPhone" placeholder="03001234567" />
+    <div class="grid-2">
+      <div>
+        <label>پیمنٹ پلان</label>
+        <select id="ncPlan">
+          <option value="monthly">منتھلی</option>
+          <option value="weekly">ویکلی</option>
+          <option value="cash">کیش</option>
+        </select>
+      </div>
+      <div>
+        <label>بوتلوں کی قسم</label>
+        <select id="ncBottleType">
+          <option value="company">ہماری بوتل (واپسی)</option>
+          <option value="own">کسٹمر کی اپنی</option>
+          <option value="purchased">خریدی ہوئی</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-success" onclick="saveNewCustomer()">کسٹمر محفوظ کریں</button>
+  </div>
+</div>
+
+<!-- LEDGER / PDF MODAL -->
+<div id="ledgerModal" class="modal-bg">
+  <div class="modal">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong>کسٹمر لیجر / PDF رسیٹ</strong>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('ledgerModal')">بند کریں</button>
+    </div>
+    <div class="no-print grid-2" style="margin-bottom:8px;">
+      <div>
+        <label>شروع تاریخ</label>
+        <input type="date" id="ledFrom" onchange="renderLedgerContent()" />
+      </div>
+      <div>
+        <label>آخری تاریخ</label>
+        <input type="date" id="ledTo" onchange="renderLedgerContent()" />
+      </div>
+    </div>
+
+    <div id="ledgerPrintable" style="border:1px solid var(--border); border-radius:12px; padding:12px;"></div>
+
+    <div class="no-print grid-2" style="margin-top:12px;">
+      <button class="btn btn-primary" onclick="window.print()">📄 PDF / پرنٹ کریں</button>
+      <button class="btn btn-success" onclick="shareWhatsApp()">📲 واٹس ایپ میسج</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'pani_business_mobile_v1';
+  const defaultData = {
+    settings: { shopName: 'الحرم پیور واٹر', rate: 200, phone: '0300-1234567' },
+    customers: [
+      { id: 'c1', name: 'طارق صاحب', house: 'L-238', phone: '03001112233', plan: 'monthly', bottleType: 'company', balance: 1600, bottlesHeld: 5 },
+      { id: 'c2', name: 'محمد علی', house: 'M-12', phone: '03214445566', plan: 'cash', bottleType: 'own', balance: 0, bottlesHeld: 0 },
+      { id: 'c3', name: 'علی بھائی (شاپ)', house: 'Shop', phone: '03337778899', plan: 'weekly', bottleType: 'company', balance: 600, bottlesHeld: 2 }
+    ],
+    entries: [
+      { id: 'e1', date: new Date().toISOString().slice(0,10), customerId: 'c1', delivered: 5, returned: 3, rate: 200, bill: 1000, paid: 0, type: 'credit', note: 'ڈلیوری' },
+      { id: 'e2', date: new Date().toISOString().slice(0,10), customerId: 'c2', delivered: 2, returned: 2, rate: 200, bill: 400, paid: 400, type: 'cash', note: 'کیش ڈلیوری' }
+    ]
+  };
+
+  let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(defaultData));
+  let activeLedgerCustId = null;
+
+  // Voice & Live Audio Wave Variables
+  let recognition = null;
+  let voiceState = 'idle'; // 'idle' | 'listening' | 'paused'
+  let finalTranscript = '';
+  let audioCtx = null;
+  let analyser = null;
+  let micStream = null;
+  let waveRafId = null;
+
+  if (location.protocol === 'file:') {
+    document.getElementById('fileWarning').style.display = 'block';
+  }
+
+  function saveDB() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    renderAll();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2800);
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderAll();
+  }
+
+  function renderAll() {
+    document.getElementById('shopTitle').textContent = db.settings.shopName;
+    document.getElementById('headerRate').textContent = db.settings.rate;
+    document.getElementById('setShopName').value = db.settings.shopName;
+    document.getElementById('setRate').value = db.settings.rate;
+    document.getElementById('setPhone').value = db.settings.phone;
+
+    const today = new Date().toISOString().slice(0,10);
+    if (!document.getElementById('entryDate').value) document.getElementById('entryDate').value = today;
+
+    let todayB = 0, todayCash = 0, totalDue = 0, totalHeld = 0;
+    db.entries.filter(e => e.date === today).forEach(e => {
+      todayB += Number(e.delivered);
+      todayCash += Number(e.paid);
+    });
+    db.customers.forEach(c => {
+      totalDue += Number(c.balance);
+      totalHeld += Number(c.bottlesHeld);
+    });
+
+    document.getElementById('statTodayBottles').textContent = todayB;
+    document.getElementById('statTodayCash').textContent = todayCash.toLocaleString();
+    document.getElementById('statTotalDue').textContent = totalDue.toLocaleString();
+    document.getElementById('statTotalHeld').textContent = totalHeld;
+
+    const recEl = document.getElementById('recentList');
+    const recent = [...db.entries].reverse().slice(0, 6);
+    recEl.innerHTML = recent.map(e => {
+      const c = db.customers.find(x => x.id === e.customerId) || { name: 'نامعلوم', house: '' };
+      return `<div class="list-item">
+        <div>
+          <strong>${c.name} (${c.house})</strong>
+          <div style="font-size:11px; color:var(--muted);">${e.date} • دی گئی: ${e.delivered} | خالی واپس: ${e.returned}</div>
+        </div>
+        <div style="text-align:left;">
+          <span class="badge ${e.type==='cash'?'b-cash':'b-khata'}">${e.type==='cash'?'کیش':'کھاتہ'}</span>
+          <div style="font-size:12px; font-weight:700;">${e.bill} روپے</div>
+        </div>
+      </div>`;
+    }).join('') || '<div style="font-size:12px; color:var(--muted);">کوئی انٹری نہیں</div>';
+
+    const sel = document.getElementById('entryCustomer');
+    sel.innerHTML = db.customers.map(c => `<option value="${c.id}">${c.house} - ${c.name}</option>`).join('');
+
+    renderCustomers();
+  }
+
+  function renderCustomers() {
+    const q = (document.getElementById('custSearch').value || '').toLowerCase();
+    const list = db.customers.filter(c =>
+      c.name.toLowerCase().includes(q) || c.house.toLowerCase().includes(q) || (c.phone||'').includes(q)
+    );
+    document.getElementById('customerList').innerHTML = list.map(c => `
+      <div class="list-item">
+        <div>
+          <strong>${c.name}</strong> <span class="badge b-shop">${c.house}</span>
+          <div style="font-size:11px; color:var(--muted);">
+            بقایا: <strong style="color:${c.balance>0?'var(--danger)':'var(--success)'}">${c.balance} روپے</strong>
+            • ہماری بوتلیں: <strong>${c.bottlesHeld}</strong>
+          </div>
+        </div>
+        <div>
+          <button class="btn btn-primary btn-sm" onclick="openLedger('${c.id}')">📄 لیجر / PDF</button>
+        </div>
+      </div>
+    `).join('') || '<div style="font-size:12px; color:var(--muted);">کوئی کسٹمر نہیں ملا</div>';
+  }
+
+  function updateEntryAmount() {
+    const type = document.getElementById('entryType').value;
+    const del = Number(document.getElementById('entryDel').value || 0);
+    document.getElementById('entryPaid').value = type === 'cash' ? del * db.settings.rate : 0;
+  }
+
+  function addEntryRecord({ customerId, delivered, returned, type, paid, date, note }) {
+    const cust = db.customers.find(c => c.id === customerId);
+    if (!cust) return;
+    const bill = delivered * db.settings.rate;
+    const actualPaid = type === 'cash' && paid === 0 ? bill : paid;
+    cust.balance = Number(cust.balance) + bill - Number(actualPaid);
+    if (cust.bottleType === 'company') {
+      cust.bottlesHeld = Math.max(0, Number(cust.bottlesHeld) + delivered - returned);
+    }
+    db.entries.push({
+      id: 'e' + Date.now(),
+      date: date || new Date().toISOString().slice(0,10),
+      customerId, delivered, returned, rate: db.settings.rate, bill, paid: actualPaid, type, note: note || ''
+    });
+    saveDB();
+    showToast('✅ انٹری محفوظ ہو گئی!');
+  }
+
+  function saveManualEntry() {
+    const customerId = document.getElementById('entryCustomer').value;
+    const delivered = Number(document.getElementById('entryDel').value || 0);
+    const returned = Number(document.getElementById('entryRet').value || 0);
+    const type = document.getElementById('entryType').value;
+    const paid = Number(document.getElementById('entryPaid').value || 0);
+    const date = document.getElementById('entryDate').value;
+    const note = document.getElementById('entryNote').value;
+    addEntryRecord({ customerId, delivered, returned, type, paid, date, note });
+    document.getElementById('entryNote').value = '';
+  }
+
+  /* ====== LIVE AUDIO WAVE VISUALIZER (GEMINI STYLE) ====== */
+  async function startAudioWave() {
+    const waveBox = document.getElementById('waveBox');
+    const bars = waveBox.querySelectorAll('.wave-bar');
+    waveBox.classList.add('active');
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      // Fallback animated pulse wave if getUserMedia is restricted
+      let tick = 0;
+      const fallbackAnim = () => {
+        if (voiceState !== 'listening') return;
+        tick += 0.18;
+        bars.forEach((b, i) => {
+          const h = 8 + Math.abs(Math.sin(tick + i * 0.55)) * 22;
+          b.style.height = h + 'px';
+        });
+        waveRafId = requestAnimationFrame(fallbackAnim);
+      };
+      fallbackAnim();
+      return;
+    }
+
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioCtx();
+      const source = audioCtx.createMediaStreamSource(micStream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      source.connect(analyser);
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+      const draw = () => {
+        if (voiceState !== 'listening') return;
+        analyser.getByteFrequencyData(dataArray);
+        bars.forEach((bar, i) => {
+          const val = dataArray[i * 2] || 0;
+          const height = Math.max(7, Math.min(34, 7 + (val / 255) * 28));
+          bar.style.height = height + 'px';
+        });
+        waveRafId = requestAnimationFrame(draw);
+      };
+      draw();
+    } catch (err) {
+      // Fallback visual wave if mic permission denied on audio stream
+      let tick = 0;
+      const fallbackAnim = () => {
+        if (voiceState !== 'listening') return;
+        tick += 0.18;
+        bars.forEach((b, i) => {
+          const h = 8 + Math.abs(Math.sin(tick + i * 0.55)) * 20;
+          b.style.height = h + 'px';
+        });
+        waveRafId = requestAnimationFrame(fallbackAnim);
+      };
+      fallbackAnim();
+    }
+  }
+
+  function stopAudioWave() {
+    if (waveRafId) {
+      cancelAnimationFrame(waveRafId);
+      waveRafId = null;
+    }
+    const waveBox = document.getElementById('waveBox');
+    waveBox.classList.remove('active');
+    waveBox.querySelectorAll('.wave-bar').forEach(b => b.style.height = '8px');
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+    }
+    if (audioCtx) {
+      try { audioCtx.close(); } catch (e) {}
+      audioCtx = null;
+    }
+  }
+
+  /* ====== ENHANCED VOICE LOGIC ====== */
+  function updateMicUI() {
+    const micBtn = document.getElementById('micBtn');
+    const badge = document.getElementById('micBadge');
+    const controls = document.getElementById('voiceControls');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const quickConfirm = document.getElementById('quickConfirmBtn');
+
+    micBtn.classList.remove('listening', 'paused');
+    badge.classList.remove('listening', 'paused');
+
+    if (voiceState === 'listening') {
+      micBtn.classList.add('listening');
+      micBtn.textContent = '⏹';
+      badge.classList.add('listening');
+      badge.textContent = '🔴 سن رہا ہے (بولیں...)';
+      controls.classList.add('show');
+      pauseBtn.textContent = '⏸ پاز';
+      quickConfirm.style.display = 'none';
+    } else if (voiceState === 'paused') {
+      micBtn.classList.add('paused');
+      micBtn.textContent = '🎤';
+      badge.classList.add('paused');
+      badge.textContent = '⏸ پاز ہو گیا (اوکے یا دوبارہ بولیں)';
+      controls.classList.add('show');
+      pauseBtn.textContent = '▶️ دوبارہ سنیں';
+      quickConfirm.style.display = 'none';
+    } else {
+      micBtn.textContent = '🎤';
+      badge.textContent = 'مائیک تیار ہے (دبائیں)';
+      controls.classList.remove('show');
+      quickConfirm.style.display = document.getElementById('voiceTranscript').value.trim() ? 'inline-flex' : 'none';
+    }
+  }
+
+  function initRecognition() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return null;
+    const rec = new SR();
+    rec.lang = 'ur-PK';
+    rec.continuous = true;
+    rec.interimResults = true;
+
+    rec.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalTranscript += (finalTranscript ? ' ' : '') + transcript.trim();
+        } else {
+          interim += transcript;
+        }
+      }
+      document.getElementById('voiceTranscript').value = (finalTranscript + ' ' + interim).trim();
+    };
+
+    rec.onerror = (e) => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        showToast('مائیک کی اجازت دیں یا کی بورڈ کا مائیک استعمال کریں');
+        document.getElementById('fileWarning').style.display = 'block';
+      }
+    };
+
+    rec.onend = () => {
+      if (voiceState === 'listening') {
+        // Keep wave & listening UI synced if browser auto-ends
+        stopAudioWave();
+        voiceState = 'paused';
+        updateMicUI();
+      }
+    };
+    return rec;
+  }
+
+  function handleMicClick() {
+    if (!recognition) {
+      recognition = initRecognition();
+    }
+
+    if (voiceState === 'idle' || voiceState === 'paused') {
+      finalTranscript = document.getElementById('voiceTranscript').value.trim();
+      voiceState = 'listening';
+      updateMicUI();
+      startAudioWave();
+      if (recognition) {
+        try { recognition.start(); } catch (err) {}
+      } else {
+        showToast('اس براؤزر میں ڈائریکٹ اردو اسپیچ سپورٹ نہیں، کی بورڈ مائیک استعمال کریں');
+      }
+    } else if (voiceState === 'listening') {
+      voiceState = 'paused';
+      stopAudioWave();
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      updateMicUI();
+    }
+  }
+
+  function togglePauseVoice() {
+    if (voiceState === 'listening') {
+      voiceState = 'paused';
+      stopAudioWave();
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      updateMicUI();
+    } else if (voiceState === 'paused') {
+      handleMicClick();
+    }
+  }
+
+  function clearVoice() {
+    stopAudioWave();
+    if (voiceState === 'listening' && recognition) {
+      try { recognition.stop(); } catch (e) {}
+    }
+    voiceState = 'idle';
+    finalTranscript = '';
+    document.getElementById('voiceTranscript').value = '';
+    document.getElementById('voiceResult').innerHTML = '';
+    updateMicUI();
+  }
+
+  function loadExampleVoice(text) {
+    stopAudioWave();
+    if (voiceState === 'listening' && recognition) {
+      try { recognition.stop(); } catch (e) {}
+    }
+    voiceState = 'paused';
+    finalTranscript = text;
+    document.getElementById('voiceTranscript').value = text;
+    updateMicUI();
+  }
+
+  function confirmVoiceEntry() {
+    const text = document.getElementById('voiceTranscript').value.trim();
+    if (!text) {
+      showToast('آواز کی تحریر خالی ہے، براہ کرم لکھیں یا کی بورڈ مائیک سے بولیں');
+      document.getElementById('voiceTranscript').focus();
+      return;
+    }
+    stopAudioWave();
+    if (voiceState === 'listening' && recognition) {
+      try { recognition.stop(); } catch (e) {}
+    }
+
+    const norm = text.replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 1632);
+    const nums = norm.match(/\d+/g) || [];
+    const delivered = nums.length > 0 ? Number(nums[0]) : 1;
+    const returned = (norm.includes('واپس') || norm.includes('خالی')) && nums.length > 1 ? Number(nums[1]) : 0;
+    const isCash = norm.includes('کیش') || norm.includes('cash') || norm.includes('نقد');
+    const type = isCash ? 'cash' : 'credit';
+
+    let found = db.customers.find(c =>
+      norm.toLowerCase().replace('-', '').includes(c.house.toLowerCase().replace('-', '')) ||
+      norm.includes(c.name.split(' ')[0])
+    ) || db.customers[0];
+
+    addEntryRecord({
+      customerId: found.id,
+      delivered,
+      returned,
+      type,
+      paid: isCash ? delivered * db.settings.rate : 0,
+      date: new Date().toISOString().slice(0,10),
+      note: 'وائس انٹری: ' + text
+    });
+
+    document.getElementById('voiceResult').innerHTML = `
+      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px; font-size:12px; text-align:right;">
+        ✅ <strong>انٹری محفوظ ہو گئی!</strong><br/>
+        کسٹمر: ${found.name} (${found.house}) | دی گئی: ${delivered} | واپس: ${returned} | ${isCash ? 'کیش' : 'کھاتہ'}
+      </div>
+    `;
+
+    voiceState = 'idle';
+    finalTranscript = '';
+    document.getElementById('voiceTranscript').value = '';
+    updateMicUI();
+  }
+
+  document.getElementById('voiceTranscript').addEventListener('input', () => {
+    if (voiceState === 'idle') {
+      updateMicUI();
+    }
+  });
+
+  function openAddCustomer() { document.getElementById('addCustModal').classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function saveNewCustomer() {
+    const name = document.getElementById('ncName').value.trim();
+    const house = document.getElementById('ncHouse').value.trim() || 'Shop';
+    if (!name) return showToast('براہ کرم نام لکھیں');
+    db.customers.push({
+      id: 'c' + Date.now(),
+      name,
+      house,
+      phone: document.getElementById('ncPhone').value.trim(),
+      plan: document.getElementById('ncPlan').value,
+      bottleType: document.getElementById('ncBottleType').value,
+      balance: 0,
+      bottlesHeld: 0
+    });
+    saveDB();
+    closeModal('addCustModal');
+    showToast('نیا کسٹمر شامل ہو گیا');
+  }
+
+  function openLedger(custId) {
+    activeLedgerCustId = custId;
+    const today = new Date().toISOString().slice(0,10);
+    const first = today.slice(0,8) + '01';
+    document.getElementById('ledFrom').value = first;
+    document.getElementById('ledTo').value = today;
+    renderLedgerContent();
+    document.getElementById('ledgerModal').classList.add('open');
+  }
+
+  function renderLedgerContent() {
+    const c = db.customers.find(x => x.id === activeLedgerCustId);
+    if (!c) return;
+    const from = document.getElementById('ledFrom').value;
+    const to = document.getElementById('ledTo').value;
+    const rows = db.entries.filter(e => e.customerId === c.id && (!from || e.date >= from) && (!to || e.date <= to));
+    let tDel = 0, tRet = 0, tBill = 0, tPaid = 0;
+    const trs = rows.map(r => {
+      tDel += r.delivered; tRet += r.returned; tBill += r.bill; tPaid += r.paid;
+      return `<tr><td>${r.date}</td><td>${r.delivered}</td><td>${r.returned}</td><td>${r.bill}</td><td>${r.paid}</td></tr>`;
+    }).join('');
+    document.getElementById('ledgerPrintable').innerHTML = `
+      <div style="text-align:center; border-bottom:1px solid var(--border); padding-bottom:8px;">
+        <h3 style="margin:0;">${db.settings.shopName}</h3>
+        <div style="font-size:11px;">فون: ${db.settings.phone}</div>
+      </div>
+      <div style="font-size:12px; margin-top:8px;">
+        <strong>کسٹمر:</strong> ${c.name} (${c.house})<br/>
+        <strong>تاریخ:</strong> ${from} تا ${to}
+      </div>
+      <table>
+        <thead><tr><th>تاریخ</th><th>دی گئی</th><th>واپس</th><th>بل</th><th>وصول</th></tr></thead>
+        <tbody>${trs || '<tr><td colspan="5">کوئی انٹری نہیں</td></tr>'}</tbody>
+        <tfoot><tr style="font-weight:700; background:#f8fafc;"><td>کل</td><td>${tDel}</td><td>${tRet}</td><td>${tBill}</td><td>${tPaid}</td></tr></tfoot>
+      </table>
+      <div style="margin-top:8px; font-size:12px; display:flex; justify-content:space-between;">
+        <span>کل بقایا رقم: <strong style="color:var(--danger);">${c.balance} روپے</strong></span>
+        <span>پاس بوتلیں: <strong>${c.bottlesHeld}</strong></span>
+      </div>
+    `;
+  }
+
+  function shareWhatsApp() {
+    const c = db.customers.find(x => x.id === activeLedgerCustId);
+    if (!c) return;
+    const msg = `${db.settings.shopName}\nکسٹمر: ${c.name} (${c.house})\nکل بقایا رقم: ${c.balance} روپے\nہماری بوتلیں آپ کے پاس: ${c.bottlesHeld}\nشکریہ!`;
+    window.open(`https://wa.me/${(c.phone||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function saveSettings() {
+    db.settings.shopName = document.getElementById('setShopName').value || db.settings.shopName;
+    db.settings.rate = Number(document.getElementById('setRate').value) || 200;
+    db.settings.phone = document.getElementById('setPhone').value;
+    saveDB();
+    showToast('سیٹنگز محفوظ ہو گئیں');
+  }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'pani_business_backup.json';
+    a.click();
+  }
+
+  function resetDemoData() {
+    if (!confirm('کیا آپ ڈیفالٹ ڈیمو ڈیٹا واپس لانا چاہتے ہیں؟')) return;
+    db = JSON.parse(JSON.stringify(defaultData));
+    saveDB();
+    showToast('ڈیٹا ری سیٹ ہو گیا');
+  }
+
+  renderAll();
+  updateMicUI();
+</script>
+</body>
+</html>
